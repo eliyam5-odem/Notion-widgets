@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minimalist Black & White Notion Calendar</title>
+  <style>
+    /* 100% Self-Contained Soft Notion Monochrome Table & Calendar CSS */
+    :root {
+      --bg-white: #FFFFFF;
+      --header-bg: #FAFAFA;
+      --surface-light: #F7F7F5;
+      --surface-active: #F1F1EF;
+      --surface-hover: #EFEFED;
+      --border-gray: #E6E6E6;
+      --border-subtle: #EBEBEB;
+      --border-strong: #C8C8C6;
+      --ink-charcoal: #37352F;
+      --ink-header: #4A4A4A;
+      --ink-muted: #787774;
+      --soft-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: transparent;
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    /* Spacious Centered Notion-Native Table Card with Crisp Outline */
+    .widget-card {
+      width: 780px;
+      max-width: 100%;
+      background-color: var(--bg-white);
+      border: 1px solid #E2E2E0;
+      border-radius: 16px;
+      box-shadow: none;
+      overflow: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Top Header Bar */
+    .widget-header {
+      background-color: var(--header-bg);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .settings-icon-btn {
+      width: 38px;
+      height: 38px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-gray);
+      color: var(--ink-charcoal);
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+
+    .settings-icon-btn:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .settings-icon-btn.is-active {
+      background-color: var(--surface-hover);
+      border-color: var(--ink-charcoal);
+    }
+
+    .settings-icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .settings-icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .view-toggle-btn {
+      height: 38px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-gray);
+      color: var(--ink-charcoal);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0 18px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+
+    .view-toggle-btn:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .view-toggle-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Primary View: Spacious Structured Table */
+    .table-wrapper {
+      width: 100%;
+      background-color: var(--bg-white);
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .schedule-table thead th {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 24px;
+      text-align: left;
+    }
+
+    .schedule-table thead th.col-date {
+      width: 28%;
+    }
+
+    .schedule-table thead th.col-test {
+      width: 54%;
+    }
+
+    .schedule-table thead th.col-in {
+      width: 18%;
+      text-align: right;
+    }
+
+    .schedule-table tbody tr {
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: background-color 0.13s ease;
+    }
+
+    .schedule-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .schedule-table tbody tr:hover {
+      background-color: var(--surface-light);
+    }
+
+    .schedule-table tbody td {
+      padding: 20px 24px;
+      font-size: 18px;
+      color: var(--ink-charcoal);
+      vertical-align: middle;
+    }
+
+    .cell-date {
+      color: var(--ink-muted);
+      font-size: 15px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .cell-test-inner {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .done-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .done-check:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--ink-charcoal);
+    }
+
+    .done-check-mark {
+      width: 11px;
+      height: 6px;
+      border-left: 2.2px solid var(--ink-charcoal);
+      border-bottom: 2.2px solid var(--ink-charcoal);
+      transform: rotate(-45deg) translate(0.5px, -0.5px);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .test-title-text {
+      font-weight: 500;
+      font-size: 18px;
+      color: var(--ink-charcoal);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Completed Test State */
+    tr.is-done .done-check {
+      background-color: var(--surface-active);
+      border-color: var(--ink-muted);
+    }
+
+    tr.is-done .done-check-mark {
+      opacity: 1;
+    }
+
+    tr.is-done .test-title-text,
+    tr.is-done .cell-date {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+      opacity: 0.72;
+    }
+
+    .cell-in {
+      text-align: right;
+    }
+
+    .countdown-pill {
+      display: inline-block;
+      min-width: 56px;
+      text-align: center;
+      padding: 6px 13px;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-charcoal);
+      background-color: var(--surface-light);
+      border: 1px solid var(--border-subtle);
+    }
+
+    tr.is-done .countdown-pill {
+      color: var(--ink-muted);
+      background-color: transparent;
+      border-color: transparent;
+      font-weight: 500;
+    }
+
+    /* Secondary View: Spacious Monthly Calendar Table */
+    .calendar-view-body {
+      padding: 20px 24px 24px 24px;
+      background-color: var(--bg-white);
+    }
+
+    .month-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding: 0 4px;
+    }
+
+    .month-nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gray);
+      background-color: var(--bg-white);
+      color: var(--ink-charcoal);
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .month-nav-btn:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .month-nav-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-charcoal);
+    }
+
+    .month-grid-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px;
+      table-layout: fixed;
+    }
+
+    .month-grid-table th {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-align: center;
+      padding-bottom: 8px;
+      letter-spacing: 0.06em;
+    }
+
+    .month-grid-table td {
+      height: 78px;
+      text-align: center;
+      vertical-align: top;
+      padding: 10px 6px 8px 6px;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--ink-charcoal);
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .month-grid-table td:hover {
+      background-color: var(--surface-light);
+      border-color: var(--border-strong);
+    }
+
+    .month-grid-table td.is-outside {
+      color: #B6B5B2;
+      background-color: #FCFCFB;
+    }
+
+    .month-grid-table td.has-test {
+      background-color: var(--surface-light);
+      border-color: var(--border-gray);
+      font-weight: 600;
+    }
+
+    .month-grid-table td.is-today {
+      border-color: var(--border-strong);
+    }
+
+    .month-grid-table td.is-selected {
+      background-color: var(--surface-active);
+      border-color: var(--ink-charcoal);
+      font-weight: 600;
+    }
+
+    .cal-day-num {
+      display: block;
+      line-height: 1.1;
+    }
+
+    .cal-test-tag {
+      display: block;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0 2px;
+    }
+
+    .cal-test-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--ink-charcoal);
+      margin: 5px auto 0 auto;
+    }
+
+    .calendar-detail-footer {
+      margin-top: 16px;
+      padding: 14px 18px;
+      background-color: var(--header-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .detail-test-name {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink-charcoal);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .detail-test-name.is-empty {
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .detail-date-meta {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Tertiary View: Spacious Inline Settings Panel */
+    .settings-view-body {
+      padding: 22px 24px 24px 24px;
+      background-color: var(--bg-white);
+    }
+
+    .add-test-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .settings-input {
+      background-color: var(--surface-light);
+      border: 1px solid var(--border-gray);
+      border-radius: 8px;
+      color: var(--ink-charcoal);
+      font-family: inherit;
+      font-size: 15.5px;
+      padding: 10px 13px;
+      outline: none;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .settings-input:focus {
+      background-color: var(--bg-white);
+      border-color: var(--ink-charcoal);
+    }
+
+    .settings-input-title {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .settings-input-date {
+      width: 170px;
+      flex-shrink: 0;
+      font-size: 14.5px;
+      padding: 9.5px 11px;
+    }
+
+    .settings-add-btn {
+      height: 42px;
+      background-color: var(--surface-hover);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-charcoal);
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 0 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .settings-add-btn:hover {
+      background-color: #E5E5E3;
+      border-color: var(--ink-charcoal);
+    }
+
+    .settings-list {
+      max-height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .settings-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .settings-list::-webkit-scrollbar-thumb {
+      background-color: var(--border-gray);
+      border-radius: 6px;
+    }
+
+    .settings-item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .settings-item-row .settings-input {
+      background-color: var(--bg-white);
+      padding: 9px 12px;
+    }
+
+    .settings-item-row .settings-input:focus {
+      background-color: var(--surface-light);
+    }
+
+    .settings-del-btn {
+      width: 40px;
+      height: 41px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-gray);
+      color: var(--ink-muted);
+      border-radius: 8px;
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .settings-del-btn:hover {
+      background-color: var(--surface-hover);
+      color: var(--ink-charcoal);
+      border-color: var(--border-strong);
+    }
+
+    .settings-empty-msg {
+      text-align: center;
+      font-size: 15px;
+      color: var(--ink-muted);
+      padding: 24px 12px;
+    }
+
+    .settings-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .settings-reset-btn {
+      background: transparent;
+      border: 1px solid var(--border-gray);
+      color: var(--ink-muted);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .settings-reset-btn:hover {
+      background-color: var(--surface-light);
+      color: var(--ink-charcoal);
+      border-color: var(--border-strong);
+    }
+
+    .settings-done-btn {
+      background-color: var(--surface-hover);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-charcoal);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8.5px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .settings-done-btn:hover {
+      background-color: #E5E5E3;
+      border-color: var(--ink-charcoal);
+    }
+
+    @media (max-width: 600px) {
+      .widget-header {
+        padding: 12px 16px;
+      }
+      .schedule-table thead th,
+      .schedule-table tbody td {
+        padding: 15px 14px;
+      }
+      .schedule-table tbody td,
+      .test-title-text {
+        font-size: 15.5px;
+      }
+      .cell-date {
+        font-size: 13.5px;
+      }
+      .calendar-view-body,
+      .settings-view-body {
+        padding: 14px 14px 18px 14px;
+      }
+      .month-grid-table td {
+        height: 62px;
+        font-size: 15px;
+        padding: 7px 3px 5px 3px;
+      }
+      .cal-test-tag {
+        font-size: 10px;
+      }
+      .add-test-form {
+        flex-wrap: wrap;
+      }
+      .settings-input-date {
+        width: auto;
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="widget-card">
+    <!-- Minimal Header Bar: View Toggle on Left, Settings Gear on Right -->
+    <div class="widget-header">
+      <button id="viewToggleBtn" class="view-toggle-btn" type="button">CALENDAR</button>
+      <button id="settingsToggleBtn" class="settings-icon-btn" type="button" aria-label="Manage Tests Settings" title="Edit or add tests">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- PRIMARY VIEW: COMPACT TEST SCHEDULE TABLE -->
+    <div id="tableView" class="table-wrapper">
+      <table class="schedule-table" aria-label="Upcoming Tests Schedule">
+        <thead>
+          <tr>
+            <th class="col-date">Date</th>
+            <th class="col-test">Test</th>
+            <th class="col-in">In</th>
+          </tr>
+        </thead>
+        <tbody id="scheduleTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- SECONDARY VIEW: COMPACT MONTHLY CALENDAR TABLE -->
+    <div id="calendarView" class="calendar-view-body hidden">
+      <div class="month-nav-bar">
+        <button id="prevMonthBtn" class="month-nav-btn" type="button" aria-label="Previous Month">&lsaquo;</button>
+        <span id="monthNavTitle" class="month-nav-title">DECEMBER 2026</span>
+        <button id="nextMonthBtn" class="month-nav-btn" type="button" aria-label="Next Month">&rsaquo;</button>
+      </div>
+
+      <table class="month-grid-table" aria-label="Monthly Test Calendar">
+        <thead>
+          <tr>
+            <th>S</th>
+            <th>M</th>
+            <th>T</th>
+            <th>W</th>
+            <th>T</th>
+            <th>F</th>
+            <th>S</th>
+          </tr>
+        </thead>
+        <tbody id="monthGridBody"></tbody>
+      </table>
+
+      <div class="calendar-detail-footer">
+        <span id="detailTestName" class="detail-test-name">History Test</span>
+        <span id="detailDateMeta" class="detail-date-meta">Tue, Dec 1 · 4d</span>
+      </div>
+    </div>
+
+    <!-- TERTIARY VIEW: COMPACT INLINE SETTINGS PANEL -->
+    <div id="settingsView" class="settings-view-body hidden">
+      <form id="addTestForm" class="add-test-form">
+        <input id="newTestTitleInput" class="settings-input settings-input-title" type="text" placeholder="New test name..." maxlength="48" required />
+        <input id="newTestDateInput" class="settings-input settings-input-date" type="date" value="2026-12-10" required />
+        <button class="settings-add-btn" type="submit">+ Add</button>
+      </form>
+
+      <div id="settingsList" class="settings-list"></div>
+
+      <div class="settings-footer">
+        <button id="resetTestsBtn" class="settings-reset-btn" type="button">Reset defaults</button>
+        <button id="settingsDoneBtn" class="settings-done-btn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY_DONE = 'notion_test_schedule_done_v1';
+      const STORAGE_KEY_TESTS = 'notion_test_schedule_items_v1';
+      const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+      const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const SHORT_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+      // Default chronological test dates
+      const DEFAULT_TESTS = [
+        { uid: 'default-1', year: 2026, month: 11, day: 1, title: 'History Test' },
+        { uid: 'default-2', year: 2026, month: 11, day: 2, title: 'Math Quiz' },
+        { uid: 'default-3', year: 2026, month: 11, day: 17, title: 'Math Pre-Mock + Test' },
+        { uid: 'default-4', year: 2027, month: 0, day: 20, title: 'English Test' }
+      ];
+
+      let activeMode = 'table'; // 'table' | 'calendar' | 'settings'
+      let previousMode = 'table';
+      let tests = loadTestsState();
+      let viewYear = 2026;
+      let viewMonth = 11; // December 2026 default
+      let selectedDate = new Date(2026, 11, 1);
+      let completedMap = loadCompletedState();
+      let lastDateKey = getTodayKey();
+
+      const settingsToggleBtn = document.getElementById('settingsToggleBtn');
+      const viewToggleBtn = document.getElementById('viewToggleBtn');
+      const tableView = document.getElementById('tableView');
+      const calendarView = document.getElementById('calendarView');
+      const settingsView = document.getElementById('settingsView');
+      const scheduleTableBody = document.getElementById('scheduleTableBody');
+
+      const prevMonthBtn = document.getElementById('prevMonthBtn');
+      const nextMonthBtn = document.getElementById('nextMonthBtn');
+      const monthNavTitle = document.getElementById('monthNavTitle');
+      const monthGridBody = document.getElementById('monthGridBody');
+      const detailTestName = document.getElementById('detailTestName');
+      const detailDateMeta = document.getElementById('detailDateMeta');
+
+      const addTestForm = document.getElementById('addTestForm');
+      const newTestTitleInput = document.getElementById('newTestTitleInput');
+      const newTestDateInput = document.getElementById('newTestDateInput');
+      const settingsList = document.getElementById('settingsList');
+      const resetTestsBtn = document.getElementById('resetTestsBtn');
+      const settingsDoneBtn = document.getElementById('settingsDoneBtn');
+
+      function cloneDefaultTests() {
+        return DEFAULT_TESTS.map(function (item) {
+          return {
+            uid: item.uid,
+            year: item.year,
+            month: item.month,
+            day: item.day,
+            title: item.title
+          };
+        });
+      }
+
+      function sortTestsChronologically(list) {
+        return list.slice().sort(function (a, b) {
+          const timeA = new Date(a.year, a.month, a.day).getTime();
+          const timeB = new Date(b.year, b.month, b.day).getTime();
+          if (timeA !== timeB) return timeA - timeB;
+          return a.title.localeCompare(b.title);
+        });
+      }
+
+      function loadTestsState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_TESTS);
+          if (!raw) return sortTestsChronologically(cloneDefaultTests());
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return sortTestsChronologically(cloneDefaultTests());
+          const sanitized = parsed
+            .filter(function (item) {
+              return item && typeof item.title === 'string' && Number.isInteger(item.year) && Number.isInteger(item.month) && Number.isInteger(item.day);
+            })
+            .map(function (item, idx) {
+              return {
+                uid: item.uid || ('test-' + Date.now() + '-' + idx),
+                year: item.year,
+                month: item.month,
+                day: item.day,
+                title: item.title.trim() || 'Untitled Test'
+              };
+            });
+          return sortTestsChronologically(sanitized);
+        } catch (err) {
+          return sortTestsChronologically(cloneDefaultTests());
+        }
+      }
+
+      function saveTestsState() {
+        tests = sortTestsChronologically(tests);
+        try {
+          localStorage.setItem(STORAGE_KEY_TESTS, JSON.stringify(tests));
+        } catch (err) {
+          // Ignore storage restrictions in sandboxed embeds
+        }
+      }
+
+      function loadCompletedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_DONE);
+          return raw ? JSON.parse(raw) : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveCompletedState() {
+        try {
+          localStorage.setItem(STORAGE_KEY_DONE, JSON.stringify(completedMap));
+        } catch (err) {
+          // Ignore storage restrictions in sandboxed embeds
+        }
+      }
+
+      function padTwo(num) {
+        return num < 10 ? '0' + num : String(num);
+      }
+
+      function toIsoDateString(year, monthZeroIndexed, day) {
+        return year + '-' + padTwo(monthZeroIndexed + 1) + '-' + padTwo(day);
+      }
+
+      function parseIsoDateString(isoStr) {
+        if (!isoStr || typeof isoStr !== 'string') return null;
+        const parts = isoStr.split('-');
+        if (parts.length !== 3) return null;
+        const year = parseInt(parts[0], 10);
+        const month = parseInt(parts[1], 10) - 1;
+        const day = parseInt(parts[2], 10);
+        if (isNaN(year) || isNaN(month) || isNaN(day)) return null;
+        return { year: year, month: month, day: day };
+      }
+
+      function getCurrentDate() {
+        const now = new Date();
+        if (isNaN(now.getTime())) {
+          return new Date(2026, 10, 27);
+        }
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      }
+
+      function getTodayKey() {
+        const d = getCurrentDate();
+        return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+      }
+
+      function formatCountdown(targetDate) {
+        const today = getCurrentDate();
+        const diffDays = Math.round((targetDate.getTime() - today.getTime()) / MS_PER_DAY);
+        if (diffDays === 0) return 'Today';
+        if (diffDays > 0) return diffDays + 'd';
+        return Math.abs(diffDays) + 'd ago';
+      }
+
+      function formatShortDate(dateObj) {
+        return SHORT_DAYS[dateObj.getDay()] + ', ' + SHORT_MONTHS[dateObj.getMonth()] + ' ' + dateObj.getDate();
+      }
+
+      function findTestsOnDate(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = dateObj.getMonth();
+        const d = dateObj.getDate();
+        return tests.filter(function (item) {
+          return item.year === y && item.month === m && item.day === d;
+        });
+      }
+
+      function renderScheduleTable() {
+        scheduleTableBody.innerHTML = '';
+
+        if (tests.length === 0) {
+          const emptyTr = document.createElement('tr');
+          const emptyTd = document.createElement('td');
+          emptyTd.colSpan = 3;
+          emptyTd.style.textAlign = 'center';
+          emptyTd.style.color = 'var(--ink-muted)';
+          emptyTd.style.padding = '14px 10px';
+          emptyTd.textContent = 'No tests scheduled. Click the gear icon to add one.';
+          emptyTr.appendChild(emptyTd);
+          scheduleTableBody.appendChild(emptyTr);
+          return;
+        }
+
+        tests.forEach(function (test) {
+          const dateObj = new Date(test.year, test.month, test.day);
+          const isDone = Boolean(completedMap[test.uid]);
+
+          const tr = document.createElement('tr');
+          if (isDone) tr.classList.add('is-done');
+          tr.title = 'Click row to view on calendar';
+
+          // Date column
+          const tdDate = document.createElement('td');
+          tdDate.className = 'cell-date';
+          tdDate.textContent = formatShortDate(dateObj);
+
+          // Test column with discreet completion checkbox
+          const tdTest = document.createElement('td');
+          const inner = document.createElement('div');
+          inner.className = 'cell-test-inner';
+
+          const checkBox = document.createElement('span');
+          checkBox.className = 'done-check';
+          checkBox.setAttribute('role', 'checkbox');
+          checkBox.setAttribute('aria-checked', String(isDone));
+          checkBox.title = isDone ? 'Mark as incomplete' : 'Mark as done';
+
+          const checkMark = document.createElement('span');
+          checkMark.className = 'done-check-mark';
+          checkBox.appendChild(checkMark);
+
+          checkBox.addEventListener('click', function (e) {
+            e.stopPropagation();
+            completedMap[test.uid] = !completedMap[test.uid];
+            saveCompletedState();
+            renderScheduleTable();
+          });
+
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'test-title-text';
+          titleSpan.textContent = test.title;
+
+          inner.appendChild(checkBox);
+          inner.appendChild(titleSpan);
+          tdTest.appendChild(inner);
+
+          // Countdown column
+          const tdIn = document.createElement('td');
+          tdIn.className = 'cell-in';
+          const pill = document.createElement('span');
+          pill.className = 'countdown-pill';
+          pill.textContent = isDone ? 'Done' : formatCountdown(dateObj);
+          tdIn.appendChild(pill);
+
+          tr.appendChild(tdDate);
+          tr.appendChild(tdTest);
+          tr.appendChild(tdIn);
+
+          // Clicking row jumps directly to that test's month & date in the calendar view
+          tr.addEventListener('click', function () {
+            viewYear = test.year;
+            viewMonth = test.month;
+            selectedDate = dateObj;
+            setMode('calendar');
+          });
+
+          scheduleTableBody.appendChild(tr);
+        });
+      }
+
+      function updateCalendarFooter(dateObj) {
+        const matches = findTestsOnDate(dateObj);
+        const dateLabel = formatShortDate(dateObj);
+        const countdownLabel = formatCountdown(dateObj);
+
+        if (matches.length > 0) {
+          detailTestName.textContent = matches.map(function (t) { return t.title; }).join(' · ');
+          detailTestName.classList.remove('is-empty');
+        } else {
+          detailTestName.textContent = 'No test scheduled';
+          detailTestName.classList.add('is-empty');
+        }
+        detailDateMeta.textContent = dateLabel + ' · ' + countdownLabel;
+      }
+
+      function renderMonthCalendar() {
+        const today = getCurrentDate();
+        monthNavTitle.textContent = FULL_MONTHS[viewMonth] + ' ' + viewYear;
+        monthGridBody.innerHTML = '';
+
+        const firstDayOfWeek = new Date(viewYear, viewMonth, 1).getDay();
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const prevMonthDays = new Date(viewYear, viewMonth, 0).getDate();
+        const totalRows = (firstDayOfWeek + daysInMonth > 35) ? 6 : 5;
+
+        let cellIndex = 0;
+        for (let r = 0; r < totalRows; r++) {
+          const tr = document.createElement('tr');
+
+          for (let c = 0; c < 7; c++) {
+            let cellYear = viewYear;
+            let cellMonth = viewMonth;
+            let cellDay = 0;
+            let isOutside = false;
+
+            if (cellIndex < firstDayOfWeek) {
+              cellMonth = viewMonth - 1;
+              if (cellMonth < 0) {
+                cellMonth = 11;
+                cellYear -= 1;
+              }
+              cellDay = prevMonthDays - firstDayOfWeek + 1 + cellIndex;
+              isOutside = true;
+            } else if (cellIndex >= firstDayOfWeek + daysInMonth) {
+              cellMonth = viewMonth + 1;
+              if (cellMonth > 11) {
+                cellMonth = 0;
+                cellYear += 1;
+              }
+              cellDay = cellIndex - (firstDayOfWeek + daysInMonth) + 1;
+              isOutside = true;
+            } else {
+              cellDay = cellIndex - firstDayOfWeek + 1;
+            }
+
+            const cellDate = new Date(cellYear, cellMonth, cellDay);
+            const testsOnCell = findTestsOnDate(cellDate);
+            const td = document.createElement('td');
+
+            const daySpan = document.createElement('span');
+            daySpan.className = 'cal-day-num';
+            daySpan.textContent = cellDay;
+            td.appendChild(daySpan);
+
+            if (isOutside) td.classList.add('is-outside');
+            if (testsOnCell.length > 0) {
+              td.classList.add('has-test');
+              td.title = testsOnCell.map(function (t) { return t.title; }).join(', ');
+
+              const dot = document.createElement('div');
+              dot.className = 'cal-test-dot';
+              td.appendChild(dot);
+
+              const tag = document.createElement('span');
+              tag.className = 'cal-test-tag';
+              tag.textContent = testsOnCell[0].title;
+              td.appendChild(tag);
+            }
+            if (cellDate.getTime() === today.getTime()) {
+              td.classList.add('is-today');
+            }
+            if (cellDate.getTime() === selectedDate.getTime()) {
+              td.classList.add('is-selected');
+            }
+
+            td.addEventListener('click', function () {
+              selectedDate = cellDate;
+              if (isOutside) {
+                viewYear = cellYear;
+                viewMonth = cellMonth;
+              }
+              renderMonthCalendar();
+            });
+
+            tr.appendChild(td);
+            cellIndex++;
+          }
+
+          monthGridBody.appendChild(tr);
+        }
+
+        updateCalendarFooter(selectedDate);
+      }
+
+      function renderSettingsList() {
+        settingsList.innerHTML = '';
+
+        if (tests.length === 0) {
+          const emptyDiv = document.createElement('div');
+          emptyDiv.className = 'settings-empty-msg';
+          emptyDiv.textContent = 'No tests yet. Add one above or reset defaults.';
+          settingsList.appendChild(emptyDiv);
+          return;
+        }
+
+        tests.forEach(function (test) {
+          const row = document.createElement('div');
+          row.className = 'settings-item-row';
+
+          const titleInput = document.createElement('input');
+          titleInput.type = 'text';
+          titleInput.className = 'settings-input settings-input-title';
+          titleInput.value = test.title;
+          titleInput.maxLength = 48;
+          titleInput.setAttribute('aria-label', 'Edit test name');
+
+          titleInput.addEventListener('change', function () {
+            const trimmed = titleInput.value.trim();
+            if (!trimmed) {
+              titleInput.value = test.title;
+              return;
+            }
+            test.title = trimmed;
+            saveTestsState();
+            renderSettingsList();
+          });
+
+          const dateInput = document.createElement('input');
+          dateInput.type = 'date';
+          dateInput.className = 'settings-input settings-input-date';
+          dateInput.value = toIsoDateString(test.year, test.month, test.day);
+          dateInput.setAttribute('aria-label', 'Edit test date');
+
+          dateInput.addEventListener('change', function () {
+            const parsed = parseIsoDateString(dateInput.value);
+            if (!parsed) {
+              dateInput.value = toIsoDateString(test.year, test.month, test.day);
+              return;
+            }
+            test.year = parsed.year;
+            test.month = parsed.month;
+            test.day = parsed.day;
+            saveTestsState();
+            renderSettingsList();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'settings-del-btn';
+          delBtn.title = 'Delete test';
+          delBtn.setAttribute('aria-label', 'Delete ' + test.title);
+          delBtn.innerHTML = '&times;';
+
+          delBtn.addEventListener('click', function () {
+            tests = tests.filter(function (item) {
+              return item.uid !== test.uid;
+            });
+            delete completedMap[test.uid];
+            saveTestsState();
+            saveCompletedState();
+            renderSettingsList();
+          });
+
+          row.appendChild(titleInput);
+          row.appendChild(dateInput);
+          row.appendChild(delBtn);
+          settingsList.appendChild(row);
+        });
+      }
+
+      function setMode(nextMode) {
+        if (nextMode !== 'settings') {
+          previousMode = nextMode;
+        }
+        activeMode = nextMode;
+
+        tableView.classList.add('hidden');
+        calendarView.classList.add('hidden');
+        settingsView.classList.add('hidden');
+        settingsToggleBtn.classList.remove('is-active');
+
+        if (activeMode === 'settings') {
+          viewToggleBtn.textContent = previousMode === 'calendar' ? 'CALENDAR' : 'TABLE';
+          settingsToggleBtn.classList.add('is-active');
+          settingsView.classList.remove('hidden');
+          renderSettingsList();
+        } else if (activeMode === 'calendar') {
+          viewToggleBtn.textContent = 'TABLE';
+          calendarView.classList.remove('hidden');
+          renderMonthCalendar();
+        } else {
+          viewToggleBtn.textContent = 'CALENDAR';
+          tableView.classList.remove('hidden');
+          renderScheduleTable();
+        }
+      }
+
+      settingsToggleBtn.addEventListener('click', function () {
+        if (activeMode === 'settings') {
+          setMode(previousMode);
+        } else {
+          setMode('settings');
+        }
+      });
+
+      viewToggleBtn.addEventListener('click', function () {
+        if (activeMode === 'settings') {
+          setMode(previousMode);
+        } else {
+          setMode(activeMode === 'calendar' ? 'table' : 'calendar');
+        }
+      });
+
+      addTestForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const titleVal = newTestTitleInput.value.trim();
+        const parsedDate = parseIsoDateString(newTestDateInput.value);
+        if (!titleVal || !parsedDate) return;
+
+        const newItem = {
+          uid: 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          year: parsedDate.year,
+          month: parsedDate.month,
+          day: parsedDate.day,
+          title: titleVal
+        };
+
+        tests.push(newItem);
+        saveTestsState();
+
+        // Keep selectedDate & calendar view synced to newly added test if user switches to calendar
+        viewYear = parsedDate.year;
+        viewMonth = parsedDate.month;
+        selectedDate = new Date(parsedDate.year, parsedDate.month, parsedDate.day);
+
+        newTestTitleInput.value = '';
+        renderSettingsList();
+      });
+
+      resetTestsBtn.addEventListener('click', function () {
+        tests = sortTestsChronologically(cloneDefaultTests());
+        completedMap = {};
+        saveTestsState();
+        saveCompletedState();
+        viewYear = 2026;
+        viewMonth = 11;
+        selectedDate = new Date(2026, 11, 1);
+        renderSettingsList();
+      });
+
+      settingsDoneBtn.addEventListener('click', function () {
+        setMode(previousMode);
+      });
+
+      prevMonthBtn.addEventListener('click', function () {
+        viewMonth -= 1;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear -= 1;
+        }
+        renderMonthCalendar();
+      });
+
+      nextMonthBtn.addEventListener('click', function () {
+        viewMonth += 1;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear += 1;
+        }
+        renderMonthCalendar();
+      });
+
+      // Automatic midnight rollover
+      setInterval(function () {
+        const currentKey = getTodayKey();
+        if (currentKey !== lastDateKey) {
+          lastDateKey = currentKey;
+          if (activeMode === 'calendar') {
+            renderMonthCalendar();
+          } else if (activeMode === 'table') {
+            renderScheduleTable();
+          }
+        }
+      }, 15000);
+
+      // Initial render
+      if (tests.length > 0) {
+        viewYear = tests[0].year;
+        viewMonth = tests[0].month;
+        selectedDate = new Date(tests[0].year, tests[0].month, tests[0].day);
+      }
+      renderScheduleTable();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minimalist Black & White Notion Calendar</title>
+  <style>
+    /* 100% Self-Contained Soft Notion Monochrome CSS (Zero External Dependencies) */
+    :root {
+      --bg-white: #FFFFFF;
+      --header-bg: #FAFAFA;
+      --surface-light: #F7F7F5;
+      --surface-hover: #EFEFED;
+      --border-gray: #E6E6E6;
+      --border-subtle: #EBEBEB;
+      --ink-charcoal: #37352F;
+      --ink-header: #4A4A4A;
+      --ink-muted: #8E8E8E;
+      --soft-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      margin: 0;
+      padding: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Compact Mini-Icon Card Sized for Notion Side Columns */
+    .calendar-card {
+      position: relative;
+      width: 196px;
+      max-width: 205px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-gray);
+      border-radius: 14px;
+      box-shadow: var(--soft-shadow);
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s ease,
+                  border-color 0.2s ease;
+    }
+
+    .calendar-card:hover {
+      transform: translateY(-1px);
+      border-color: #DCDCDC;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Smooth View & Day Flip Animation */
+    @keyframes gentleFlip {
+      0% {
+        transform: perspective(480px) rotateX(0deg) scale(1);
+      }
+      45% {
+        transform: perspective(480px) rotateX(-8deg) scale(1.012);
+      }
+      100% {
+        transform: perspective(480px) rotateX(0deg) scale(1);
+      }
+    }
+
+    .flip-anim {
+      animation: gentleFlip 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Top Soft Off-White Header */
+    .card-header {
+      background-color: var(--header-bg);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .picker-header {
+      padding: 7px 9px;
+      cursor: pointer;
+    }
+
+    .month-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ink-header);
+      text-transform: uppercase;
+    }
+
+    .picker-month-year {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: var(--ink-header);
+      text-transform: uppercase;
+      text-align: center;
+      flex: 1;
+    }
+
+    .header-nav-btn {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background-color: transparent;
+      border: 1px solid var(--border-gray);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .header-nav-btn:hover {
+      background-color: var(--surface-hover);
+      border-color: #D6D6D6;
+      color: var(--ink-charcoal);
+    }
+
+    .header-nav-btn:active {
+      transform: scale(0.92);
+    }
+
+    .year-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    /* Main Pure White Body */
+    .card-body {
+      position: relative;
+      padding: 14px 12px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: var(--bg-white);
+    }
+
+    /* Clickable Soft Charcoal Day Number */
+    .date-display {
+      margin: 2px 0 6px 0;
+      padding: 2px 12px;
+      border-radius: 12px;
+      font-size: 52px;
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      color: var(--ink-charcoal);
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+    }
+
+    .date-display:hover {
+      background-color: var(--surface-light);
+      box-shadow: inset 0 0 0 1px var(--border-subtle);
+      transform: scale(1.02);
+    }
+
+    .date-display:active {
+      transform: scale(0.97);
+    }
+
+    /* Subtle Monochrome Weekday Pill */
+    .weekday-badge {
+      padding: 3px 11px;
+      border-radius: 999px;
+      background-color: var(--surface-light);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-muted);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    /* Monthly Calendar Picker Grid */
+    .picker-body {
+      padding: 8px 9px 9px 9px;
+      background-color: var(--bg-white);
+    }
+
+    .weekdays-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .weekdays-row span {
+      font-size: 8.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+    }
+
+    .day-cell {
+      aspect-ratio: 1 / 1;
+      min-height: 21px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-charcoal);
+      font-size: 10px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
+    }
+
+    .day-cell:hover {
+      background-color: var(--surface-light);
+      border-color: var(--border-subtle);
+    }
+
+    .day-cell:active {
+      transform: scale(0.92);
+    }
+
+    .day-cell.is-outside {
+      color: var(--ink-muted);
+      opacity: 0.45;
+      font-weight: 400;
+    }
+
+    .day-cell.is-today {
+      border-color: #D4D4D2;
+      background-color: var(--bg-white);
+      color: var(--ink-charcoal);
+      font-weight: 600;
+    }
+
+    .day-cell.is-today::after {
+      content: "";
+      position: absolute;
+      bottom: 2.5px;
+      width: 6px;
+      height: 1.5px;
+      border-radius: 999px;
+      background-color: var(--ink-muted);
+    }
+
+    .day-cell.is-selected {
+      background-color: var(--surface-hover);
+      border-color: #DCDCD9;
+      color: var(--ink-charcoal);
+      font-weight: 600;
+      opacity: 1;
+    }
+
+    .day-cell.is-selected.is-today::after {
+      background-color: var(--ink-charcoal);
+    }
+
+    /* Bottom Discreet Controls */
+    .card-footer {
+      width: 100%;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .picker-footer {
+      margin-top: 7px;
+      padding-top: 7px;
+    }
+
+    .step-btn {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background-color: var(--surface-light);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .step-btn:hover {
+      background-color: var(--surface-hover);
+      border-color: #DCDCD9;
+      color: var(--ink-charcoal);
+    }
+
+    .step-btn:active {
+      transform: scale(0.92);
+    }
+
+    .today-btn {
+      background-color: var(--surface-light);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-muted);
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .today-btn:hover,
+    .today-btn.is-offset {
+      background-color: var(--surface-hover);
+      border-color: #DCDCD9;
+      color: var(--ink-charcoal);
+    }
+
+    .today-btn:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+  <div id="calendarCard" class="calendar-card">
+    
+    <!-- VIEW 1: MAIN DAILY MINI-ICON VIEW -->
+    <div id="dailyView">
+      <!-- Top Solid Black Header -->
+      <div class="card-header">
+        <span id="monthLabel" class="month-label">NOV</span>
+        <span id="yearLabel" class="year-label">2026</span>
+      </div>
+
+      <!-- Pure White Main Area -->
+      <div class="card-body">
+        <!-- Clickable Crisp Black Date Number -->
+        <div id="dayNumber" class="date-display" role="button" tabindex="0" title="Click to open monthly calendar">27</div>
+
+        <!-- Minimal Weekday Pill -->
+        <div class="weekday-badge">
+          <span id="weekdayLabel">FRIDAY</span>
+        </div>
+
+        <!-- Discreet Navigation & Today Reset -->
+        <div class="card-footer">
+          <button id="prevBtn" class="step-btn" type="button" aria-label="Previous Day" title="Previous Day">&lsaquo;</button>
+          <button id="todayBtn" class="today-btn" type="button" title="Return to Today">TODAY</button>
+          <button id="nextBtn" class="step-btn" type="button" aria-label="Next Day" title="Next Day">&rsaquo;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: MONTHLY WEEK-GRID CALENDAR PICKER -->
+    <div id="pickerView" class="hidden">
+      <!-- Top Black Month/Year Navigation Header -->
+      <div id="pickerHeader" class="card-header picker-header" title="Click title to return to daily view">
+        <button id="prevMonthBtn" class="header-nav-btn" type="button" aria-label="Previous Month" title="Previous Month">&lsaquo;</button>
+        <span id="pickerMonthYear" class="picker-month-year">NOV 2026</span>
+        <button id="nextMonthBtn" class="header-nav-btn" type="button" aria-label="Next Month" title="Next Month">&rsaquo;</button>
+      </div>
+
+      <!-- Static 7-Column Week Grid -->
+      <div class="picker-body">
+        <div class="weekdays-row" aria-hidden="true">
+          <span>S</span>
+          <span>M</span>
+          <span>T</span>
+          <span>W</span>
+          <span>T</span>
+          <span>F</span>
+          <span>S</span>
+        </div>
+
+        <div id="daysGrid" class="days-grid"></div>
+
+        <!-- Picker Bottom Controls -->
+        <div class="card-footer picker-footer">
+          <button id="backToDailyBtn" class="today-btn" type="button" title="Back to Daily View">BACK</button>
+          <button id="pickerTodayBtn" class="today-btn" type="button" title="Jump to Today">TODAY</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      let dayOffset = 0;
+      let isPickerOpen = false;
+      let viewYear = new Date().getFullYear();
+      let viewMonth = new Date().getMonth();
+      let lastDateKey = getTodayKey();
+
+      const calendarCard = document.getElementById('calendarCard');
+      const dailyView = document.getElementById('dailyView');
+      const pickerView = document.getElementById('pickerView');
+
+      const monthLabel = document.getElementById('monthLabel');
+      const yearLabel = document.getElementById('yearLabel');
+      const dayNumber = document.getElementById('dayNumber');
+      const weekdayLabel = document.getElementById('weekdayLabel');
+      const todayBtn = document.getElementById('todayBtn');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      const pickerHeader = document.getElementById('pickerHeader');
+      const pickerMonthYear = document.getElementById('pickerMonthYear');
+      const prevMonthBtn = document.getElementById('prevMonthBtn');
+      const nextMonthBtn = document.getElementById('nextMonthBtn');
+      const daysGrid = document.getElementById('daysGrid');
+      const backToDailyBtn = document.getElementById('backToDailyBtn');
+      const pickerTodayBtn = document.getElementById('pickerTodayBtn');
+
+      const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+      const WEEKDAYS = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
+
+      function getTodayDate() {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      }
+
+      function getTodayKey() {
+        const d = getTodayDate();
+        return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+      }
+
+      function getSelectedDate() {
+        const today = getTodayDate();
+        return new Date(today.getFullYear(), today.getMonth(), today.getDate() + dayOffset);
+      }
+
+      function triggerFlip() {
+        calendarCard.classList.remove('flip-anim');
+        void calendarCard.offsetWidth;
+        calendarCard.classList.add('flip-anim');
+      }
+
+      function updateDailyView(shouldAnimate) {
+        const activeDate = getSelectedDate();
+
+        monthLabel.textContent = MONTHS[activeDate.getMonth()];
+        yearLabel.textContent = activeDate.getFullYear();
+        dayNumber.textContent = activeDate.getDate();
+        weekdayLabel.textContent = WEEKDAYS[activeDate.getDay()];
+
+        if (dayOffset === 0) {
+          todayBtn.textContent = 'TODAY';
+          todayBtn.classList.remove('is-offset');
+        } else {
+          const sign = dayOffset > 0 ? '+' : '';
+          todayBtn.textContent = sign + dayOffset + 'D';
+          todayBtn.classList.add('is-offset');
+        }
+
+        if (shouldAnimate) {
+          triggerFlip();
+        }
+      }
+
+      function renderMonthGrid() {
+        const today = getTodayDate();
+        const selected = getSelectedDate();
+
+        pickerMonthYear.textContent = MONTHS[viewMonth] + ' ' + viewYear;
+        daysGrid.innerHTML = '';
+
+        const firstDayOfWeek = new Date(viewYear, viewMonth, 1).getDay();
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const prevMonthDays = new Date(viewYear, viewMonth, 0).getDate();
+
+        const totalCells = (firstDayOfWeek + daysInMonth > 35) ? 42 : 35;
+
+        for (let i = 0; i < totalCells; i++) {
+          let cellYear = viewYear;
+          let cellMonth = viewMonth;
+          let cellDay = 0;
+          let isOutside = false;
+
+          if (i < firstDayOfWeek) {
+            cellMonth = viewMonth - 1;
+            if (cellMonth < 0) {
+              cellMonth = 11;
+              cellYear -= 1;
+            }
+            cellDay = prevMonthDays - firstDayOfWeek + 1 + i;
+            isOutside = true;
+          } else if (i >= firstDayOfWeek + daysInMonth) {
+            cellMonth = viewMonth + 1;
+            if (cellMonth > 11) {
+              cellMonth = 0;
+              cellYear += 1;
+            }
+            cellDay = i - (firstDayOfWeek + daysInMonth) + 1;
+            isOutside = true;
+          } else {
+            cellDay = i - firstDayOfWeek + 1;
+          }
+
+          const cellDate = new Date(cellYear, cellMonth, cellDay);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'day-cell';
+          btn.textContent = cellDay;
+
+          if (isOutside) {
+            btn.classList.add('is-outside');
+          }
+          if (cellDate.getTime() === today.getTime()) {
+            btn.classList.add('is-today');
+          }
+          if (cellDate.getTime() === selected.getTime()) {
+            btn.classList.add('is-selected');
+          }
+
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const msPerDay = 24 * 60 * 60 * 1000;
+            dayOffset = Math.round((cellDate.getTime() - today.getTime()) / msPerDay);
+            closePicker(true);
+          });
+
+          daysGrid.appendChild(btn);
+        }
+      }
+
+      function openPicker() {
+        const selected = getSelectedDate();
+        viewYear = selected.getFullYear();
+        viewMonth = selected.getMonth();
+        isPickerOpen = true;
+
+        renderMonthGrid();
+        dailyView.classList.add('hidden');
+        pickerView.classList.remove('hidden');
+        triggerFlip();
+      }
+
+      function closePicker(shouldAnimate) {
+        isPickerOpen = false;
+        pickerView.classList.add('hidden');
+        dailyView.classList.remove('hidden');
+        updateDailyView(shouldAnimate);
+      }
+
+      function changeMonth(delta) {
+        viewMonth += delta;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear -= 1;
+        } else if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear += 1;
+        }
+        renderMonthGrid();
+      }
+
+      function changeDay(delta) {
+        dayOffset += delta;
+        updateDailyView(true);
+      }
+
+      function snapToToday() {
+        dayOffset = 0;
+        if (isPickerOpen) {
+          closePicker(true);
+        } else {
+          updateDailyView(true);
+        }
+      }
+
+      // Click big day number to open the monthly week-grid calendar
+      dayNumber.addEventListener('click', function (e) {
+        e.stopPropagation();
+        openPicker();
+      });
+
+      dayNumber.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openPicker();
+        }
+      });
+
+      // Daily View Controls
+      prevBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        changeDay(-1);
+      });
+
+      nextBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        changeDay(1);
+      });
+
+      todayBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        snapToToday();
+      });
+
+      // Monthly Picker Controls
+      prevMonthBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        changeMonth(-1);
+      });
+
+      nextMonthBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        changeMonth(1);
+      });
+
+      pickerHeader.addEventListener('click', function () {
+        closePicker(true);
+      });
+
+      backToDailyBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        closePicker(true);
+      });
+
+      pickerTodayBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        snapToToday();
+      });
+
+      // Keyboard Support
+      window.addEventListener('keydown', function (e) {
+        if (isPickerOpen) {
+          if (e.key === 'ArrowLeft') changeMonth(-1);
+          if (e.key === 'ArrowRight') changeMonth(1);
+          if (e.key === 'Escape') closePicker(true);
+          if (e.key === 't' || e.key === 'T') snapToToday();
+        } else {
+          if (e.key === 'ArrowLeft') changeDay(-1);
+          if (e.key === 'ArrowRight') changeDay(1);
+          if (e.key === 't' || e.key === 'T' || e.key === 'Escape') snapToToday();
+        }
+      });
+
+      // Touch Swipe Support
+      let startX = 0;
+      calendarCard.addEventListener('touchstart', function (e) {
+        startX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      calendarCard.addEventListener('touchend', function (e) {
+        const dx = e.changedTouches[0].screenX - startX;
+        if (Math.abs(dx) > 32) {
+          if (isPickerOpen) {
+            if (dx < 0) changeMonth(1);
+            else changeMonth(-1);
+          } else {
+            if (dx < 0) changeDay(1);
+            else changeDay(-1);
+          }
+        }
+      }, { passive: true });
+
+      // Automatically advance at midnight every day when viewing today
+      setInterval(function () {
+        const currentKey = getTodayKey();
+        if (currentKey !== lastDateKey) {
+          lastDateKey = currentKey;
+          dayOffset = 0;
+          if (isPickerOpen) {
+            const today = getTodayDate();
+            viewYear = today.getFullYear();
+            viewMonth = today.getMonth();
+            renderMonthGrid();
+          } else {
+            updateDailyView(true);
+          }
+        }
+      }, 15000);
+
+      updateDailyView(false);
+    })();
+  </script>
+</body>
+</html>
